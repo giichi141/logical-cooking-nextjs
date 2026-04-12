@@ -2,7 +2,8 @@
 import { useState, useCallback } from 'react';
 import { SeasoningItem, CalculationResult } from '@/lib/types';
 import { getNormalizedRatio, calculateRecipeRatio } from '@/lib/calculations';
-import WeightInput from '@/components/WeightInput';
+import PotWeightInput from '@/components/PotWeightInput';
+import { usePots } from '@/hooks/usePots';
 import ConcentrationPicker from '@/components/ConcentrationPicker';
 import SeasoningList from '@/components/SeasoningList';
 import ResultTable from '@/components/ResultTable';
@@ -20,6 +21,7 @@ function makeDefaultItem(): SeasoningItem {
 }
 
 export default function Home() {
+  const { pots, addPot, removePot } = usePots();
   const [items, setItems] = useState<SeasoningItem[]>([makeDefaultItem()]);
   const [totalWeight, setTotalWeight] = useState(500);
   const [concentration, setConcentration] = useState(0.7);
@@ -84,7 +86,13 @@ export default function Home() {
         調味料の「レシピ比率」で味付けします。(例: 醤油:砂糖:みりん = 1:1:1)
       </p>
 
-      <WeightInput value={totalWeight} onChange={setTotalWeight} />
+      <PotWeightInput
+        value={totalWeight}
+        onChange={setTotalWeight}
+        pots={pots}
+        onAddPot={addPot}
+        onRemovePot={removePot}
+      />
       <ConcentrationPicker value={concentration} onChange={setConcentration} />
 
       <div className="border-t border-wagashi-border my-4" />

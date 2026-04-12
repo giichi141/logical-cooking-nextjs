@@ -33,3 +33,10 @@ export const CONCENTRATION_OPTIONS = [
 export const MAX_TOTAL_WEIGHT = 100000;
 export const MAX_RATIO_VALUE = 1000.0;
 export const MAX_LIST_ITEMS = 20;
+
+export const DEFAULT_POTS = [
+  { id: 'pot-1', name: '平たいフライパン', weight: 800 },
+  { id: 'pot-2', name: '大きいフライパン', weight: 807 },
+  { id: 'pot-3', name: '小さい鍋', weight: 548 },
+  { id: 'pot-4', name: 'ホットクック', weight: 690 },
+];
